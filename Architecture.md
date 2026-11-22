@@ -6,7 +6,7 @@ About 820 lines of Objective-C, no third-party code.
 
 ```mermaid
 flowchart TB
-    subgraph App["🖥️ Brio Studio.app"]
+    subgraph App["🖥️ Studio Cam Controls.app"]
         main["main.m<br/>AppKit UI · presets · preview · optimizer loop"]
         cam["Camera.m<br/>UVC descriptor parsing · control requests"]
         pt["PreviewTools.m<br/>histogram · clipping mask · preset matching"]
@@ -36,6 +36,24 @@ flowchart TB
 | `Sources/Optimizer.m` | 43 | `MeasureFace()`, `ExposureAdjustment…()`, `ExposureScore()` |
 | `Sources/probe.m` | 24 | Read-only diagnostics and the hardware roundtrip test |
 | `Sources/icon.m` | 26 | Generates the app icon images |
+
+### Build and packaging files
+
+| File | Purpose |
+| --- | --- |
+| `build.sh` | Builds the app and `brio-probe` in local, `--sandbox`, `--release`, or `--appstore` mode |
+| `notarize.sh` | Notarizes, staples, and zips a `--release` build |
+| `Info.plist` | Bundle ID `com.altonbr.studiocamcontrols`, version, category, camera usage text |
+| `Entitlements/StudioCamControls-AppStore.entitlements` | App Sandbox, camera, and USB for the App Store |
+| `Entitlements/StudioCamControls-DeveloperID.entitlements` | Camera access under the hardened runtime |
+| `Assets/PrivacyInfo.xcprivacy` | Privacy manifest: no tracking or collected data |
+| `PRIVACY.md` | Privacy policy linked from the App Store listing |
+
+See [Building and Releasing](Building-and-Releasing) for how these fit together.
+
+## Settings storage
+
+Saved looks and preferences live in `UserDefaults` for `com.altonbr.studiocamcontrols`. On first launch, the app copies looks from the earlier IDs `com.altonbr.briostudio` and `local.brio.studio`, without overwriting anything already saved. In the sandboxed App Store build, settings live in the app's container instead.
 
 ## Threading
 
@@ -78,4 +96,4 @@ The app uses USB class requests alongside Apple's own UVC driver. It never seize
 
 ---
 
-⬅️ [Optimize Once](Optimize-Once) · [Troubleshooting](Troubleshooting) ➡️
+⬅️ [Optimize Once](Optimize-Once) · [Building and Releasing](Building-and-Releasing) ➡️

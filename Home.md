@@ -1,8 +1,10 @@
 <div align="center">
 
-# 🎥 Brio Studio
+# 🎥 Studio Cam Controls
 
 **Native macOS camera controls for the Logitech Brio 100**
+
+<sub>Formerly Brio Studio · Not affiliated with or endorsed by Logitech</sub>
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?style=for-the-badge&logo=apple&logoColor=white)
 ![Objective-C](https://img.shields.io/badge/Objective--C-AppKit-438EFF?style=for-the-badge&logo=apple&logoColor=white)
@@ -23,7 +25,8 @@
 | 🎯 **Device** | Logitech Brio 100, USB `046d:094c` |
 | 💻 **Platform** | macOS 14 Sonoma or later |
 | 📦 **Dependencies** | None. Apple frameworks only |
-| 🔒 **Privacy** | No network access, no recording, no images saved to disk |
+| 🔒 **Privacy** | No network access, no recording, no images saved to disk. See the [privacy policy](https://github.com/altonbrailovskiy/Studio-Cam-Controls/blob/main/PRIVACY.md) |
+| 🆔 **Bundle ID** | `com.altonbr.studiocamcontrols` |
 | ⚙️ **What it changes** | Real hardware settings on the webcam, not a filter or virtual camera |
 | 🧪 **Tests** | Preview analysis, preset matching, and optimizer logic |
 
@@ -36,6 +39,7 @@
 | 🖼️ [Preview Tools](Preview-Tools) | Clipping warnings, histogram, before/after compare |
 | ✨ [Optimize Once](Optimize-Once) | Face-metered auto exposure, step by step |
 | 🏗️ [Architecture](Architecture) | How the source files fit together |
+| 📦 [Building and Releasing](Building-and-Releasing) | Build modes, notarizing, and the Mac App Store |
 | 🩺 [Troubleshooting](Troubleshooting) | Fixes for the common problems |
 
 ---
@@ -44,7 +48,7 @@
 
 ```mermaid
 flowchart LR
-    U([You]) --> UI["Brio Studio window<br/>AppKit"]
+    U([You]) --> UI["Studio Cam Controls window<br/>AppKit"]
     UI -->|live frames| AV["AVFoundation<br/>preview"]
     UI -->|read / write controls| C["Camera.m<br/>IOKit UVC requests"]
     C <-->|USB control transfers| B[("Logitech Brio 100")]
@@ -80,7 +84,7 @@ flowchart TD
 
 ```mermaid
 mindmap
-  root((Brio Studio))
+  root((Studio Cam Controls))
     Hardware controls
       Exposure 0.5–250 ms
       Gain
@@ -113,7 +117,7 @@ mindmap
 | --- | --- |
 | Shows a local live preview | Records or saves video or images |
 | Detects a face rectangle locally to meter brightness | Recognizes identity or stores face data |
-| Stores saved looks in `UserDefaults` (`local.brio.studio`) | Makes network requests |
+| Stores saved looks in `UserDefaults` (`com.altonbr.studiocamcontrols`) | Makes network requests |
 | Asks for Camera permission | Asks for microphone permission |
 | Talks to the camera through Apple's driver | Seizes the device or detaches Apple's driver |
 
@@ -121,6 +125,6 @@ mindmap
 
 <div align="center">
 
-MIT licensed · Made by [@altonbrailovskiy](https://github.com/altonbrailovskiy) · [Repository](https://github.com/altonbrailovskiy/Brio-Studio)
+MIT licensed · Made by [@altonbrailovskiy](https://github.com/altonbrailovskiy) · [Repository](https://github.com/altonbrailovskiy/Studio-Cam-Controls)
 
 </div>

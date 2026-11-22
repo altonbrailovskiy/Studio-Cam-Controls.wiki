@@ -1,6 +1,6 @@
 # 🖼️ Preview Tools
 
-These tools only affect the preview inside Brio Studio. They never change what Zoom, FaceTime, or other apps receive.
+These tools only affect the preview inside Studio Cam Controls. They never change what Zoom, FaceTime, or other apps receive.
 
 ## Exposure warnings
 

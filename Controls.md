@@ -1,6 +1,6 @@
 # 🎛️ Controls
 
-Brio Studio doesn't hard-code a control list. It asks the camera which controls, ranges, and modes it supports and only shows those.
+Studio Cam Controls doesn't hard-code a control list. It asks the camera which controls, ranges, and modes it supports and only shows those.
 
 ## What the Brio 100 reports
 
@@ -50,7 +50,7 @@ stateDiagram-v2
 
 The status line shows whether the camera still matches the selected look. Values the camera changes on its own while in automatic mode don't count as edits.
 
-Looks are stored in macOS `UserDefaults` under `local.brio.studio`.
+Looks are stored in macOS `UserDefaults` under `com.altonbr.studiocamcontrols`.
 
 ---
 
